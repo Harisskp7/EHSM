@@ -1,0 +1,30 @@
+<mvc:View
+    controllerName="ehsm.controller.Incident"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page title="Incident Management" showNavButton="true" navButtonPress=".onNavBack">
+        <content>
+            <Panel headerText="Incident Records" class="data-panel">
+                <Table items="{IncidentModel>/results}">
+                    <columns>
+                        <Column><Text text="Incident ID"/></Column>
+                        <Column><Text text="Title"/></Column>
+                        <Column><Text text="Created By"/></Column>
+                        <Column><Text text="Location"/></Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Text text="{IncidentModel>IncidentId}"/>
+                                <Text text="{IncidentModel>Title}"/>
+                                <Text text="{IncidentModel>CreatedBy}"/>
+                                <Text text="{IncidentModel>Location}"/>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </Panel>
+        </content>
+    </Page>
+</mvc:View>

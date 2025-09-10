@@ -1,0 +1,172 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "ehsm",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.18.5",
+      "toolsId": "806f15d3-455d-4c31-a87c-4cbf6366aead"
+    },
+    "dataSources": {
+      "ZEHS_BINDING577_VAN": {
+        "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='ZEHS_BINDING577_VAN',Version='0001')/$value/",
+        "type": "ODataAnnotation",
+        "settings": {
+          "localUri": "localService/mainService/ZEHS_BINDING577_VAN.xml"
+        }
+      },
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZEHS_BINDING577/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "ZEHS_BINDING577_VAN"
+          ],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "ehsm-display": {
+          "semanticObject": "ehsm",
+          "action": "display",
+          "title": "{{ehsm-display.flpTitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "rootView": {
+      "viewName": "ehsm.view.App",
+      "type": "XML",
+        "id": "app"
+    },
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.120.14",
+      "libs": {
+       "sap.ui.core": {},
+        "sap.m": {},
+        "sap.ui.layout": {},
+        "sap.ushell": {},
+        "sap.collaboration": {},
+        "sap.ui.comp": {},
+        "sap.uxap": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "ehsm.i18n.i18n"
+        }                                    
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {}
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "ehsm.view",
+        "async": true,
+        "viewPath": "ehsm.view"
+      },
+      "routes": [
+        {
+          "pattern": "",
+          "name": "Login",
+          "target": "Login"
+        },
+        {
+          "pattern": "home",
+          "name": "Home",
+          "target": "Home"
+        },
+        {
+          "pattern": "risk",
+          "name": "Risk",
+          "target": "Risk"
+        },
+        {
+          "pattern": "incident",
+          "name": "Incident",
+          "target": "Incident"
+        }
+      ],
+      "targets": {
+        "Login": {
+          "viewName": "Login",
+          "viewLevel": 1
+        },
+        "Home": {
+          "viewName": "Home",
+          "viewLevel": 2
+        },
+        "Risk": {
+          "viewName": "Risk",
+          "viewLevel": 3
+        },
+        "Incident": {
+          "viewName": "Incident",
+          "viewLevel": 3
+        }
+      }
+ 
+    },
+    "rootView": {
+      "viewName": "ehsm.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

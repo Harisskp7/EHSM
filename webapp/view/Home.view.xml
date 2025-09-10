@@ -1,0 +1,28 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    controllerName="ehsm.controller.Home"
+    displayBlock="true">
+
+    <Page title="EHSM Dashboard" class="sapUiContentPadding">
+        <content>
+            <TileContainer>
+
+                <!-- Risk Assessment Tile -->
+                <StandardTile
+                    title="Risk Assessment"
+                    icon="sap-icon://inspection"
+                    info="Manage and Assess Risks"
+                    press=".onNavToRisk" />
+
+                <!-- Incident Management Tile -->
+                <StandardTile
+                    title="Incident Management"
+                    icon="sap-icon://accidental-leave"
+                    info="Track and Monitor Incidents"
+                    press=".onNavToIncident" />
+
+            </TileContainer>
+        </content>
+    </Page>
+</mvc:View>

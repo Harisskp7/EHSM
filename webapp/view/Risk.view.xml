@@ -1,0 +1,34 @@
+<mvc:View
+    controllerName="ehsm.controller.Risk"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page title="Risk Assessment" showNavButton="true" navButtonPress=".onNavBack">
+        <content>
+            <Panel headerText="Risk Records" class="data-panel">
+                <Table items="{RiskModel>/results}">
+                    <columns>
+                        <Column><Text text="Risk Key Ref"/></Column>
+                        <Column><Text text="Assessment Team Member"/></Column>
+                        <Column><Text text="Role"/></Column>
+                        <Column><Text text="Regulation"/></Column>
+                        <Column><Text text="Created By"/></Column>
+                        <Column><Text text="Changed By"/></Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Text text="{RiskModel>RiskKeyRef}"/>
+                                <Text text="{RiskModel>AsmtTeamMember}"/>
+                                <Text text="{RiskModel>Role}"/>
+                                <Text text="{RiskModel>Regulation}"/>
+                                <Text text="{RiskModel>CreatedBy}"/>
+                                <Text text="{RiskModel>ChangedBy}"/>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </Panel>
+        </content>
+    </Page>
+</mvc:View>
